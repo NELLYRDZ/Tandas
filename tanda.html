@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Tandas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+        }
+        .table-container {
+            overflow-x: auto;
+            background: #fff;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        #tanda-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px; /* Ancho mínimo para mantener la legibilidad */
+        }
+        th, td {
+            border: 1px solid #d1d5db;
+            padding: 12px 8px;
+            text-align: center;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        th:first-child, td:first-child {
+            text-align: left;
+            font-weight: bold;
+            background-color: #f9fafb;
+            position: sticky;
+            left: 0;
+            z-index: 2;
+        }
+        thead th {
+            background-color: #eff6ff;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        .pago-cell {
+            background-color: #fff;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+        .pago-cell:hover {
+            background-color: #f3f4f6;
+            transform: scale(1.05);
+        }
+        .pagado {
+            background-color: #10b981;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Estilos para dispositivos móviles */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            th, td {
+                font-size: 0.75rem;
+                padding: 10px 6px;
+            }
+            #tanda-table {
+                min-width: 100%; /* Ajuste para que ocupe todo el ancho */
+            }
+            .table-container {
+                padding: 5px;
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Registro de Pagos de Tandas Semanal</h1>
+    <div class="table-container">
+        <table id="tanda-table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>15 DE AGOSTO</th>
+                    <th>22 DE AGOSTO</th>
+                    <th>29 DE AGOSTO</th>
+                    <th>05 DE SEPTIEMBRE</th>
+                    <th>12 DE SEPTIEMBRE</th>
+                    <th>19 DE SEPTIEMBRE</th>
+                    <th>26 DE SEPTIEMBRE</th>
+                    <th>3 DE OCTUBRE</th>
+                    <th>10 DE OCTUBRE</th>
+                    <th>17 DE OCTUBRE</th>
+                    <th>24 DE OCTUBRE</th>
+                    <th>31 DE OCTUBRE</th>
+                    <th>7 DE NOVIEMBRE</th>
+                    <th>14 DE NOVIEMBRE</th>
+                    <th>21 DE NOVIEMBRE</th>
+                    <th>28 DE NOVIEMBRE</th>
+                    <th>05 DE DICIEMBRE</th>
+                    <th>12 DE DICIEMBRE</th>
+                    <th>19 DE DICIEMBRE</th>
+                    <th>26 DE DICIEMBRE</th>
+                    <th>02 DE ENERO</th>
+                    <th>09 DE ENERO</th>
+                    <th>16 DE ENERO</th>
+                    <th>23 DE ENERO</th>
+                    <th>30 DE ENERO</th>
+                    <th>06 DE FEBRERO</th>
+                    <th>13 DE FEBRERO</th>
+                    <th>20 DE FEBRERO</th>
+                    <th>27 DE FEBRERO</th>
+                    <th>06 DE MARZO</th>
+                    <th>13 DE MARZO</th>
+                    <th>20 DE MARZO</th>
+                    <th>27 DE MARZO</th>
+                    <th>3 DE ABRIL</th>
+                    <th>10 DE ABRIL</th>
+                    <th>17 DE ABRIL</th>
+                    <th>24 DE ABRIL</th>
+                    <th>1 DE MAYO</th>
+                    <th>8 DE MAYO</th>
+                    <th>15 DE MAYO</th>
+                    <th>22 DE MAYO</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+    <script>
+        const participantes = [
+            { nombre: "Angie Maldonado", pagos: new Array(41).fill(false)},
+            { nombre: "Ingrid Rodriguez", pagos: new Array(41).fill(false)},
+            { nombre: "Angie Maldonado", pagos: new Array(41).fill(false)},
+            { nombre: "Sra. Rosario", pagos: new Array(41).fill(false)},
+            { nombre: "Sra. Rosario", pagos: new Array(41).fill(false)},
+            { nombre: "Rojo", pagos: new Array(41).fill(false)},
+            { nombre: "Miguel Cebrian", pagos: new Array(41).fill(false)},
+            { nombre: "Julieta", pagos: new Array(41).fill(false)},
+            { nombre: "Rudy Salazar", pagos: new Array(41).fill(false)},
+            { nombre: "Lupina Presi", pagos: new Array(41).fill(false)},
+            { nombre: "Lupita Lagunas", pagos: new Array(41).fill(false)},
+            { nombre: "Lupita Lagunas", pagos: new Array(41).fill(false)},
+            { nombre: "Miguel Cebrian", pagos: new Array(41).fill(false)},
+            { nombre: "Arqui. Nicolas", pagos: new Array(41).fill(false)},
+            { nombre: "Sra. Rosario", pagos: new Array(41).fill(false)},
+            { nombre: "Sra. Rosario", pagos: new Array(41).fill(false)},
+            { nombre: "Aurora Arriaga", pagos: new Array(41).fill(false)},
+            { nombre: "Yadira Ramirez", pagos: new Array(41).fill(false)},
+            { nombre: "Angie Maldonado", pagos: new Array(41).fill(false)},
+            { nombre: "Jessi Contra", pagos: new Array(41).fill(false)},
+            { nombre: "Christian Teso", pagos: new Array(41).fill(false)},
+            { nombre: "Paola Maya", pagos: new Array(41).fill(false)},
+            { nombre: "Paola Maya", pagos: new Array(41).fill(false)},
+            { nombre: "Paola Maya", pagos: new Array(41).fill(false)},
+            { nombre: "Lupita Lagunas", pagos: new Array(41).fill(false)},
+            { nombre: "Ingrid / Auro", pagos: new Array(41).fill(false)},
+            { nombre: "Miguel A. Mendoza", pagos: new Array(41).fill(false)},
+            { nombre: "Diana Vera", pagos: new Array(41).fill(false)},
+            { nombre: "Diana Vera", pagos: new Array(41).fill(false)},
+            { nombre: "Abraham", pagos: new Array(41).fill(false)},
+            { nombre: "Ceci", pagos: new Array(41).fill(false)},
+            { nombre: "Jessi Contra", pagos: new Array(41).fill(false)},
+            { nombre: "Rosita Carrillo", pagos: new Array(41).fill(false)},
+            { nombre: "Christian Puente", pagos: new Array(41).fill(false)},
+            { nombre: "Christian Puente", pagos: new Array(41).fill(false)},
+            { nombre: "Rosita Carrillo", pagos: new Array(41).fill(false)},
+            { nombre: "Christian Teso", pagos: new Array(41).fill(false)},
+            { nombre: "Lupita Vera Marín", pagos: new Array(41).fill(false)},
+            { nombre: "Abel Martinez", pagos: new Array(41).fill(false)},
+            { nombre: "Abel Martinez", pagos: new Array(41).fill(false)},
+            { nombre: "Abel Martinez", pagos: new Array(41).fill(false)}
+        ];
+        const fechasSemanales = [
+            "15 DE AGOSTO", "22 DE AGOSTO", "29 DE AGOSTO", "05 DE SEPTIEMBRE", 
+            "12 DE SEPTIEMBRE", "19 DE SEPTIEMBRE", "26 DE SEPTIEMBRE", 
+            "3 DE OCTUBRE", "10 DE OCTUBRE", "17 DE OCTUBRE", "24 DE OCTUBRE", 
+            "31 DE OCTUBRE", "7 DE NOVIEMBRE", "14 DE NOVIEMBRE", 
+            "21 DE NOVIEMBRE", "28 DE NOVIEMBRE", "05 DE DICIEMBRE", 
+            "12 DE DICIEMBRE", "19 DE DICIEMBRE", "26 DE DICIEMBRE", 
+            "02 DE ENERO", "09 DE ENERO", "16 DE ENERO", "23 DE ENERO", 
+            "30 DE ENERO", "06 DE FEBRERO", "13 DE FEBRERO", "20 DE FEBRERO", 
+            "27 DE FEBRERO", "06 DE MARZO", "13 DE MARZO", "20 DE MARZO", 
+            "27 DE MARZO", "3 DE ABRIL", "10 DE ABRIL", "17 DE ABRIL", 
+            "24 DE ABRIL", "1 DE MAYO", "8 DE MAYO", "15 DE MAYO", "22 DE MAYO"
+        ];
+        const tablaBody = document.getElementById('tanda-table').getElementsByTagName('tbody')[0];
+        
+        function cargarEstadoPagos() {
+            const estadoGuardado = localStorage.getItem('tandas_estado');
+            if (!estadoGuardado) {
+                return participantes.map(p => ({ ...p, pagos: new Array(fechasSemanales.length).fill(false) }));
+            }
+            return JSON.parse(estadoGuardado);
+        }
+        
+        function guardarEstadoPagos(estado) {
+            localStorage.setItem('tandas_estado', JSON.stringify(estado));
+        }
+        
+        function renderizarTabla() {
+            const estadoActual = cargarEstadoPagos();
+            tablaBody.innerHTML = '';
+            estadoActual.forEach((participante, pIndex) => {
+                const fila = tablaBody.insertRow();
+                const nombreCell = fila.insertCell(0);
+                nombreCell.textContent = participante.nombre;
+        
+                fechasSemanales.forEach((fecha, fIndex) => {
+                    const cell = fila.insertCell(fIndex + 1);
+                    if (participante.pagos[fIndex]) {
+                        cell.textContent = "Pagado";
+                        cell.classList.add('pagado');
+                        cell.classList.remove('pago-cell');
+                    } else {
+                        cell.textContent = "";
+                        cell.classList.add('pago-cell');
+                        cell.classList.remove('pagado');
+                    }
+                    cell.onclick = () => marcarComoPagado(pIndex, fIndex);
+                });
+            });
+        }
+        
+        function marcarComoPagado(participanteIndex, fechaIndex) {
+            const estadoActual = cargarEstadoPagos();
+            const pagoActual = estadoActual[participanteIndex].pagos[fechaIndex];
+        
+            if (pagoActual) {
+                const confirmacion = confirm(`¿Quieres borrar el pago de ${estadoActual[participanteIndex].nombre} de la semana del ${fechasSemanales[fechaIndex]}?`);
+                if (confirmacion) {
+                    estadoActual[participanteIndex].pagos[fechaIndex] = false;
+                    guardarEstadoPagos(estadoActual);
+                    renderizarTabla();
+                }
+            } else {
+                estadoActual[participanteIndex].pagos[fechaIndex] = true;
+                guardarEstadoPagos(estadoActual);
+                renderizarTabla();
+                alert(`¡Pago de ${estadoActual[participanteIndex].nombre} de la semana del ${fechasSemanales[fechaIndex]} registrado!`);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', renderizarTabla);
+    </script>
+</body>
+</html>
